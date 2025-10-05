@@ -1,78 +1,68 @@
-import React from "react";
-import { useAuthContext } from "../context/AuthContext";
-import UserProfile from "./UserProfile";
-
 const Navbar = () => {
-  const { user } = useAuthContext();
-  // console.log(user)
-
   const menuItems = [
-    {
-      name: "Get-BookDetail",
-      url: "/items",
-    },
-    {
-      name: "AddDetailBook",
-      url: "/add-item",
-    },
+    { name: "Book", url: "/" },
+    { name: "Journals", url: "/journals" },
+    { name: "Comics", url: "/comics" },
   ];
 
-  // if (user?.authorities.includes('ROLES_USER')) {
-  // }
-
   return (
-    <div className="navbar bg-base-100 shadow-sm">
-      <div className="navbar-start">
-        <div className="dropdown">
-          <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-5 w-5"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
+    <nav className="bg-[#fdf6e3] shadow-md border-b-4 border-yellow-800 font-serif sticky top-0 z-50">
+      <div className="container mx-auto flex items-center justify-between p-4">
+        {/* Logo + Dropdown for Mobile */}
+        <div className="flex items-center space-x-4">
+          <div className="dropdown lg:hidden">
+            <label tabIndex={0} className="btn btn-ghost p-2">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="h-6 w-6 text-yellow-900"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M4 6h16M4 12h8m-8 6h16"
+                />
+              </svg>
+            </label>
+            <ul
+              tabIndex={0}
+              className="menu menu-sm dropdown-content mt-2 p-3 shadow bg-[#fff8dc] rounded-box w-52 border border-yellow-800"
             >
-              {" "}
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M4 6h16M4 12h8m-8 6h16"
-              />{" "}
-            </svg>
-          </div>
-          <ul
-            tabIndex={0}
-            className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
-          >
-            {menuItems.map((item, i) => {
-              return (
+              {menuItems.map((item, i) => (
                 <li key={i}>
-                  <a href={item.url}>{item.name}</a>
+                  <a href={item.url} className="text-yellow-900 font-semibold hover:bg-yellow-200 rounded">
+                    {item.name}
+                  </a>
                 </li>
-              );
-            })}
-          </ul>
+              ))}
+            </ul>
+          </div>
+
+          <a href="/" className="text-2xl font-bold text-yellow-900 hover:text-yellow-800 tracking-wide select-none">
+            📚 BookHub
+          </a>
         </div>
-        <a href="/" className="btn btn-ghost text-xl">
-          Logo
-        </a>
-      </div>
-      <div className="navbar-center hidden lg:flex">
-        <ul className="menu menu-horizontal px-1">
-          {menuItems.map((item, idx) => {
-            return (
-              <li key={idx}>
-                <a href={item.url}>{item.name}</a>
-              </li>
-            );
-          })}
+
+        {/* Menu for large screens */}
+        <ul className="hidden lg:flex space-x-8">
+          {menuItems.map((item, idx) => (
+            <li key={idx}>
+              <a
+                href={item.url}
+                className="text-yellow-900 font-semibold hover:text-yellow-700 transition px-3 py-2 rounded-md hover:bg-yellow-200"
+              >
+                {item.name}
+              </a>
+            </li>
+          ))}
         </ul>
+
+
       </div>
-      <div className="navbar-end space-x-10">
-        {user ? <UserProfile /> : <div className="space-x-[20px]"></div>}
-      </div>
-    </div>
+    </nav>
   );
 };
 

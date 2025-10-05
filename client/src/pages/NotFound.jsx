@@ -1,4 +1,3 @@
-import React from "react";
 import { Link } from "react-router";
 
 const NotFound = () => {
@@ -12,7 +11,7 @@ const NotFound = () => {
         to="/"
         className="mt-6 px-6 py-3 bg-blue-600 text-white rounded-lg shadow hover:bg-blue-700 transition"
       >
-        Go back to Home
+        Go back to Book
       </Link>
     </div>
   );
